@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GitLab1
+﻿namespace GitLab1.Models
 {
     public class EnemyTemplate
     {
@@ -13,20 +7,19 @@ namespace GitLab1
         public double HealthModifier { get; set; } = 1.0;
         public int BaseGold { get; set; } = 10;
         public double GoldModifier { get; set; } = 1.0;
-        public double SpawnChance { get; set; } = 0.5; // 0..1
-        public string IconFileName { get; set; } = "";
-        public string IconFullPath { get; set; } = "";
+        public double SpawnChance { get; set; } = 0.5;
+        public string IconFileName { get; set; } = string.Empty;
+        public string IconFullPath { get; set; } = string.Empty;
 
-        // Удобно для ListBox
-        public override string ToString() => Name;
-
-        // Восстановление иконки
-        public EnemyIcon GetIcon() => new EnemyIcon { FileName = IconFileName, FullPath = IconFullPath };
+        public EnemyIcon GetIcon() =>
+            new EnemyIcon { FileName = IconFileName, FullPath = IconFullPath };
 
         public void SetIcon(EnemyIcon icon)
         {
-            IconFileName = icon?.FileName ?? "";
-            IconFullPath = icon?.FullPath ?? "";
+            IconFileName = icon?.FileName ?? string.Empty;
+            IconFullPath = icon?.FullPath ?? string.Empty;
         }
+
+        public override string ToString() => Name;
     }
 }

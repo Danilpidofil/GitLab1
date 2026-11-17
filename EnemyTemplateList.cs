@@ -1,39 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
+using GitLab1.Models;
+using Newtonsoft.Json;
 
-namespace GitLab1
+namespace GitLab1.Services
 {
     public class EnemyTemplateList
     {
-        private readonly List<EnemyTemplate> enemies = new List<EnemyTemplate>();
+        private readonly ObservableCollection<EnemyTemplate> enemies =
+            new ObservableCollection<EnemyTemplate>();
 
-        public IReadOnlyList<EnemyTemplate> Enemies => enemies;
+        public ObservableCollection<EnemyTemplate> Observable => enemies;
 
-        public void Add(EnemyTemplate enemy)
-        {
-            if (enemy == null) throw new ArgumentNullException(nameof(enemy));
-            enemies.Add(enemy);
-        }
-
+        public void Add(EnemyTemplate enemy) => enemies.Add(enemy);
         public bool Remove(EnemyTemplate enemy) => enemies.Remove(enemy);
-
-        public EnemyTemplate GetEnemyByIndex(int index)
-        {
-            if (index < 0 || index >= enemies.Count) return null;
-            return enemies[index];
-        }
-
-        public EnemyTemplate GetEnemyByName(string name) =>
-            enemies.FirstOrDefault(e => string.Equals(e.Name, name, StringComparison.OrdinalIgnoreCase));
-
-        public int Count => enemies.Count;
-
         public void Clear() => enemies.Clear();
+
+        public EnemyTemplate? GetEnemyByIndex(int index) =>
+            (index >= 0 && index < enemies.Count) ? enemies[index] : null;
+
+        public EnemyTemplate? GetEnemyByName(string name) =>
+            enemies.FirstOrDefault(e => string.Equals(e.Name, name, StringComparison.OrdinalIgnoreCase));
 
         public void SaveToJson(string path)
         {
@@ -51,7 +41,7 @@ namespace GitLab1
             if (loaded == null) return;
 
             enemies.Clear();
-            enemies.AddRange(loaded);
+            foreach (var e in loaded) enemies.Add(e);
         }
     }
 }

@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
 
-namespace GitLab1
+namespace GitLab1.Models
 {
     public class EnemyIcon
     {
-        public string FileName { get; set; }
-        public string FullPath { get; set; }
+        public string FileName { get; set; } = string.Empty;
+        public string FullPath { get; set; } = string.Empty;
 
         public EnemyIcon() { }
 
